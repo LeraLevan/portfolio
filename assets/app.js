@@ -16,11 +16,12 @@
   });
 
   // ── раскрытие способов связи ──────────────────────────────────────
+  var slova = document.documentElement.lang === 'en' ? ['Contact', 'Close'] : ['Связаться', 'Свернуть'];
   if (toggle && bar) {
     function setBar(open) {
       bar.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.querySelector('.bar__word').textContent = open ? 'Свернуть' : 'Связаться';
+      toggle.querySelector('.bar__word').textContent = open ? slova[1] : slova[0];
     }
 
     toggle.addEventListener('click', function (e) {
